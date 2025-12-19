@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Interview Prep - Complete Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Initialize theme from localStorage or system preference
+        (function () {
+            const savedTheme = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <h1>⚡ SQL Mastery Hub</h1>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark</span>
+        </button>
+    </header>
+
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('theory')">📘 Theory & Concepts</button>
+            <button class="tab-btn" onclick="showTab('questions')">💻 Interview Questions</button>
+        </nav>
+
+        <!-- THEORY SECTION -->
+        <section id="theory" class="section active">
+            <div class="theory-card">
+
+                <!-- SQL Basics Section -->
+                <section class="topic-section" id="sql-basics">
+                    <h2 class="section-title">⭐ SQL Basics</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is SQL?</h3>
+                        <div class="answer-content">
+                            <p>SQL (Structured Query Language) is a <strong>standard programming language</strong>
+                                specifically designed for managing and manipulating relational databases. It is used to
+                                perform tasks such as querying data, updating records, creating and modifying database
+                                structures, and controlling access to the database.</p>
+
+                            <p>SQL operates on <strong>relational databases</strong>, where data is organized into
+                                tables (relations) with rows and columns. It follows a declarative paradigm—you tell the
+                                database <em>what</em> you want, not <em>how</em> to get it.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key Characteristics:</strong></p>
+                                <ul>
+                                    <li><strong>Declarative:</strong> You specify what data you want, not the steps to
+                                        retrieve it</li>
+                                    <li><strong>Standardized:</strong> Works across different database systems (MySQL,
+                                        PostgreSQL, SQL Server, Oracle)</li>
+                                    <li><strong>Set-based:</strong> Operations work on entire sets of data at once</li>
+                                    <li><strong>CRUD Operations:</strong> Create, Read, Update, Delete data</li>
+                                </ul>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is SQL?"</p>
+                                <p><strong>You:</strong> "SQL stands for Structured Query Language. It is a standardized
+                                    programming language used for managing and manipulating relational databases. SQL
+                                    allows me to perform operations like querying data with SELECT, inserting new
+                                    records with INSERT, updating existing data with UPDATE, and deleting records with
+                                    DELETE. It's the backbone of database interaction in most applications."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What are the types of SQL commands?</h3>
+                        <div class="answer-content">
+                            <p>SQL commands are categorized into <strong>five main types</strong> based on their
+                                functionality:</p>
+
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Full Form</th>
+                                        <th>Purpose</th>
+                                        <th>Examples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>DDL</td>
+                                        <td>Data Definition Language</td>
+                                        <td>Define and modify database structure</td>
+                                        <td>CREATE, ALTER, DROP, TRUNCATE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DML</td>
+                                        <td>Data Manipulation Language</td>
+                                        <td>Manipulate data within tables</td>
+                                        <td>SELECT, INSERT, UPDATE, DELETE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DCL</td>
+                                        <td>Data Control Language</td>
+                                        <td>Control access permissions</td>
+                                        <td>GRANT, REVOKE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TCL</td>
+                                        <td>Transaction Control Language</td>
+                                        <td>Manage transactions</td>
+                                        <td>COMMIT, ROLLBACK, SAVEPOINT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DQL</td>
+                                        <td>Data Query Language</td>
+                                        <td>Query and retrieve data</td>
+                                        <td>SELECT</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are the types of SQL commands?"</p>
+                                <p><strong>You:</strong> "SQL commands are classified into five categories: DDL (Data
+                                    Definition Language) for defining structure like CREATE and ALTER, DML (Data
+                                    Manipulation Language) for manipulating data like INSERT and UPDATE, DCL (Data
+                                    Control Language) for permissions like GRANT and REVOKE, TCL (Transaction Control
+                                    Language) for managing transactions like COMMIT and ROLLBACK, and DQL (Data Query
+                                    Language) which is essentially the SELECT statement for querying data."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a database?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>database</strong> is an organized collection of structured data stored
+                                electronically in a computer system. It is designed to efficiently store, retrieve, and
+                                manage large amounts of information.</p>
+
+                            <p>In the context of <strong>relational databases</strong> (RDBMS), data is organized into
+                                <strong>tables</strong> (also called relations) that consist of rows and columns. These
+                                tables can be linked together using relationships (foreign keys) to represent complex
+                                data structures.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Example: A simple database structure
+Database: CompanyDB
+  ├── Table: Employees (EmployeeID, Name, DepartmentID)
+  ├── Table: Departments (DepartmentID, DepartmentName)
+  └── Table: Salaries (EmployeeID, Amount, Date)</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Why use databases?</strong></p>
+                                <ul>
+                                    <li><strong>Data Integrity:</strong> Ensures accuracy and consistency</li>
+                                    <li><strong>Concurrent Access:</strong> Multiple users can access simultaneously
+                                    </li>
+                                    <li><strong>Security:</strong> Control who can see or modify data</li>
+                                    <li><strong>Scalability:</strong> Handle millions of records efficiently</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a table?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>table</strong> is the fundamental structure in a relational database where data
+                                is stored in a structured format. It consists of <strong>rows</strong> (also called
+                                records or tuples) and <strong>columns</strong> (also called fields or attributes).</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Example: Students Table
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Age INT,
+    Email VARCHAR(100)
+);
+
+-- Visual representation:
++------------+--------+-----+---------------------+
+| StudentID  | Name   | Age | Email               |
++------------+--------+-----+---------------------+
+| 1          | John   | 20  | john@example.com    |
+| 2          | Sarah  | 22  | sarah@example.com   |
++------------+--------+-----+---------------------+</code></pre>
+                            </div>
+
+                            <p><strong>Key Terminology:</strong></p>
+                            <ul>
+                                <li><strong>Row (Record):</strong> A single entry in the table (e.g., one student)</li>
+                                <li><strong>Column (Field):</strong> An attribute or property (e.g., Name, Age)</li>
+                                <li><strong>Schema:</strong> The structure definition of the table</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a primary key?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>Primary Key</strong> is a column (or set of columns) that uniquely identifies
+                                each row in a table. It enforces the <strong>Entity Integrity</strong> constraint,
+                                ensuring that no two rows have the same primary key value and that the primary key
+                                cannot be NULL.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Rules for Primary Keys:</strong></p>
+                                <ul>
+                                    <li><strong>Uniqueness:</strong> No two rows can have the same primary key value
+                                    </li>
+                                    <li><strong>Not Null:</strong> Primary key cannot contain NULL values</li>
+                                    <li><strong>One per Table:</strong> A table can have only ONE primary key (but it
+                                        can be composite)</li>
+                                    <li><strong>Immutable:</strong> Best practice is to never change the primary key
+                                        value</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Example 1: Single column primary key
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,  -- Simple Primary Key
+    Name VARCHAR(100),
+    Email VARCHAR(100)
+);
+
+-- Example 2: Composite primary key (two columns together)
+CREATE TABLE StudentCourses (
+    StudentID INT,
+    CourseID INT,
+    Grade CHAR(1),
+    PRIMARY KEY (StudentID, CourseID)  -- Composite Key
+);</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a primary key?"</p>
+                                <p><strong>You:</strong> "A primary key is a column or combination of columns that
+                                    uniquely identifies each row in a table. It must contain unique values and cannot
+                                    have NULL values. For example, in an Employees table, EmployeeID would be the
+                                    primary key because each employee has a unique ID."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a foreign key?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>Foreign Key</strong> is a column (or set of columns) in one table that
+                                references the Primary Key of another table. It establishes a relationship between two
+                                tables and enforces <strong>Referential Integrity</strong>.</p>
+
+                            <p>Think of a foreign key as a "pointer" or "link" that connects one table to another.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Parent Table (Referenced)
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+-- Child Table (Referencing)
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+    -- ↑ This creates the relationship
+);
+
+-- What this means:
+-- Every DepartmentID in Employees MUST exist in Departments table
+-- You cannot delete a Department if employees still reference it</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Referential Integrity Rules:</strong></p>
+                                <ul>
+                                    <li>You cannot insert a value in the foreign key column that doesn't exist in the
+                                        parent table</li>
+                                    <li>You cannot delete a row from the parent table if it is referenced by the child
+                                        table</li>
+                                    <li>Foreign keys CAN contain NULL values (unless specified NOT NULL)</li>
+                                </ul>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a foreign key?"</p>
+                                <p><strong>You:</strong> "A foreign key is a column in one table that references the
+                                    primary key of another table. It creates a relationship between the two tables and
+                                    enforces referential integrity, ensuring that the value in the foreign key column
+                                    must exist in the referenced table. For example, if an Employees table has a
+                                    DepartmentID foreign key, that ID must exist in the Departments table."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between DBMS and RDBMS?</h3>
+                        <div class="answer-content">
+                            <p>The main difference is that <strong>DBMS (Database Management System)</strong> stores
+                                data as files, while <strong>RDBMS (Relational Database Management System)</strong>
+                                stores data in the form of tables with relationships.</p>
+
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>DBMS</th>
+                                        <th>RDBMS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Data Storage</td>
+                                        <td>Stores data as files</td>
+                                        <td>Stores data in tables (rows and columns)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Relationships</td>
+                                        <td>No relationships between data</td>
+                                        <td>Supports relationships (using foreign keys)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Normalization</td>
+                                        <td>Not supported</td>
+                                        <td>Supports normalization</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Integrity</td>
+                                        <td>Lower</td>
+                                        <td>Higher (ACID properties)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Examples</td>
+                                        <td>File systems, XML databases</td>
+                                        <td>MySQL, PostgreSQL, Oracle, SQL Server</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Users</td>
+                                        <td>Supports single user</td>
+                                        <td>Supports multiple users</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between DBMS and RDBMS?"</p>
+                                <p><strong>You:</strong> "A DBMS is a general system for storing data, typically as
+                                    files, while an RDBMS is a specific type of DBMS that stores data in relational
+                                    tables. RDBMS supports relationships between tables using foreign keys, enforces
+                                    data integrity through constraints, and follows ACID properties for transactions.
+                                    Examples include MySQL, PostgreSQL, and Oracle."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a constraint?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>constraint</strong> is a rule enforced on a column or table to ensure the
+                                accuracy, integrity, and reliability of the data. Constraints prevent invalid data from
+                                being entered into the database.</p>
+
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Constraint</th>
+                                        <th>Purpose</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PRIMARY KEY</td>
+                                        <td>Uniquely identifies each row</td>
+                                        <td><code>EmployeeID INT PRIMARY KEY</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>FOREIGN KEY</td>
+                                        <td>Links two tables together</td>
+                                        <td><code>FOREIGN KEY (DeptID) REFERENCES Departments(ID)</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>UNIQUE</td>
+                                        <td>Ensures all values in a column are different</td>
+                                        <td><code>Email VARCHAR(100) UNIQUE</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>NOT NULL</td>
+                                        <td>Ensures a column cannot have NULL values</td>
+                                        <td><code>Name VARCHAR(100) NOT NULL</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CHECK</td>
+                                        <td>Ensures values meet a specific condition</td>
+                                        <td><code>Age INT CHECK (Age >= 18)</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DEFAULT</td>
+                                        <td>Sets a default value if none is provided</td>
+                                        <td><code>Status VARCHAR(10) DEFAULT 'Active'</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- Example with multiple constraints
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,           -- Must be unique, not null
+    Name VARCHAR(100) NOT NULL,           -- Cannot be empty
+    Email VARCHAR(100) UNIQUE,            -- Must be unique
+    Age INT CHECK (Age >= 18),            -- Must be 18 or older
+    Salary DECIMAL(10,2) DEFAULT 30000,   -- Default value
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is NULL value?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>NULL</strong> value represents the <strong>absence of a value</strong> or
+                                <strong>unknown data</strong>. It is NOT the same as zero (0), an empty string (''), or
+                                a space (' ').</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Important Concepts:</strong></p>
+                                <ul>
+                                    <li>NULL means "no value" or "value not known"</li>
+                                    <li>NULL is NOT equal to anything, including another NULL (<code>NULL = NULL</code>
+                                        is FALSE)</li>
+                                    <li>To check for NULL, use <code>IS NULL</code> or <code>IS NOT NULL</code>, NOT
+                                        <code>= NULL</code></li>
+                                    <li>Arithmetic operations with NULL result in NULL (<code>5 + NULL = NULL</code>)
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Finding NULL values (CORRECT)
+SELECT * FROM Employees WHERE ManagerID IS NULL;
+
+-- This will NOT work (WRONG)
+SELECT * FROM Employees WHERE ManagerID = NULL;
+
+-- Handling NULL in calculations
+SELECT Name, Salary, Salary * 12 AS AnnualSalary
+FROM Employees;
+-- If Salary is NULL, AnnualSalary will also be NULL
+
+-- Using COALESCE to handle NULL
+SELECT Name, COALESCE(ManagerID, 0) AS ManagerID
+FROM Employees;
+-- If ManagerID is NULL, replace it with 0</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a NULL value?"</p>
+                                <p><strong>You:</strong> "NULL represents the absence of a value or unknown data in a
+                                    database. It's different from zero or an empty string. NULL cannot be compared using
+                                    regular equality operators; instead, we use IS NULL or IS NOT NULL. For example, if
+                                    an employee's phone number is not yet provided, it would be stored as NULL rather
+                                    than an empty string."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SQL Commands Section -->
+                <section class="topic-section" id="sql-commands">
+                    <h2 class="section-title">⭐ SQL Commands</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is DDL?</h3>
+                        <div class="answer-content">
+                            <p><strong>DDL (Data Definition Language)</strong> consists of SQL commands used to define
+                                and modify the database structure (schema). These commands affect the
+                                <strong>structure</strong> of the database, not the data itself.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key DDL Commands:</strong></p>
+                                <ul>
+                                    <li><strong>CREATE:</strong> Creates a new table, database, index, or view</li>
+                                    <li><strong>ALTER:</strong> Modifies an existing table structure (add/delete
+                                        columns)</li>
+                                    <li><strong>DROP:</strong> Deletes a table, database, or index permanently</li>
+                                    <li><strong>TRUNCATE:</strong> Removes all rows from a table but keeps the structure
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- CREATE: Create a new table
+CREATE TABLE Employees (
+    ID INT PRIMARY KEY,
+    Name VARCHAR(100)
+);
+
+-- ALTER: Add a new column
+ALTER TABLE Employees ADD Email VARCHAR(100);
+
+-- DROP: Delete the table permanently
+DROP TABLE Employees;
+
+-- TRUNCATE: Delete all data but keep structure
+TRUNCATE TABLE Employees;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is DML?</h3>
+                        <div class="answer-content">
+                            <p><strong>DML (Data Manipulation Language)</strong> consists of SQL commands used to
+                                manipulate the <strong>data</strong> within tables. These commands affect the actual
+                                records, not the structure.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key DML Commands:</strong></p>
+                                <ul>
+                                    <li><strong>SELECT:</strong> Retrieves data from tables</li>
+                                    <li><strong>INSERT:</strong> Adds new rows to a table</li>
+                                    <li><strong>UPDATE:</strong> Modifies existing rows</li>
+                                    <li><strong>DELETE:</strong> Removes specific rows</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- SELECT: Retrieve data
+SELECT * FROM Employees WHERE Department = 'IT';
+
+-- INSERT: Add new record
+INSERT INTO Employees (ID, Name, Department) 
+VALUES (1, 'John Doe', 'IT');
+
+-- UPDATE: Modify existing data
+UPDATE Employees SET Salary = 50000 WHERE ID = 1;
+
+-- DELETE: Remove specific records
+DELETE FROM Employees WHERE ID = 1;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is DCL?</h3>
+                        <div class="answer-content">
+                            <p><strong>DCL (Data Control Language)</strong> consists of SQL commands used to control
+                                access permissions and rights in the database. These commands manage <strong>who can do
+                                    what</strong>.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key DCL Commands:</strong></p>
+                                <ul>
+                                    <li><strong>GRANT:</strong> Gives specific privileges to users</li>
+                                    <li><strong>REVOKE:</strong> Removes privileges from users</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- GRANT: Give permission to a user
+GRANT SELECT, INSERT ON Employees TO 'username'@'localhost';
+
+-- REVOKE: Remove permission from a user
+REVOKE INSERT ON Employees FROM 'username'@'localhost';</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is TCL?</h3>
+                        <div class="answer-content">
+                            <p><strong>TCL (Transaction Control Language)</strong> consists of SQL commands used to
+                                manage transactions in the database. Transactions group multiple operations into a
+                                single unit of work.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key TCL Commands:</strong></p>
+                                <ul>
+                                    <li><strong>COMMIT:</strong> Saves all changes permanently</li>
+                                    <li><strong>ROLLBACK:</strong> Undoes all changes since the last COMMIT</li>
+                                    <li><strong>SAVEPOINT:</strong> Creates a checkpoint within a transaction</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Start a transaction
+START TRANSACTION;
+
+UPDATE Accounts SET Balance = Balance - 100 WHERE ID = 1;
+UPDATE Accounts SET Balance = Balance + 100 WHERE ID = 2;
+
+-- If everything is okay, save permanently
+COMMIT;
+
+-- If something goes wrong, undo everything
+ROLLBACK;
+
+-- Using SAVEPOINT for partial rollback
+SAVEPOINT sp1;
+DELETE FROM Employees WHERE ID = 5;
+ROLLBACK TO SAVEPOINT sp1;  -- Only undo the DELETE</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between DELETE, TRUNCATE, and DROP?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>DELETE</th>
+                                        <th>TRUNCATE</th>
+                                        <th>DROP</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Type</td>
+                                        <td>DML</td>
+                                        <td>DDL</td>
+                                        <td>DDL</td>
+                                    </tr>
+                                    <tr>
+                                        <td>What it does</td>
+                                        <td>Deletes specific rows</td>
+                                        <td>Deletes ALL rows</td>
+                                        <td>Deletes entire table structure</td>
+                                    </tr>
+                                    <tr>
+                                        <td>WHERE clause</td>
+                                        <td>✅ Can use</td>
+                                        <td>❌ Cannot use</td>
+                                        <td>❌ Not applicable</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Can ROLLBACK?</td>
+                                        <td>✅ Yes (in transaction)</td>
+                                        <td>❌ No</td>
+                                        <td>❌ No</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Speed</td>
+                                        <td>Slower (row by row)</td>
+                                        <td>Faster (bulk operation)</td>
+                                        <td>Fastest</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Table structure</td>
+                                        <td>Remains intact</td>
+                                        <td>Remains intact</td>
+                                        <td>Completely removed</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Triggers</td>
+                                        <td>Fires DELETE triggers</td>
+                                        <td>Does NOT fire triggers</td>
+                                        <td>N/A</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- DELETE: Remove specific rows (can be undone)
+DELETE FROM Employees WHERE Department = 'Sales';
+
+-- TRUNCATE: Remove all rows (cannot be undone, faster)
+TRUNCATE TABLE Employees;
+
+-- DROP: Remove entire table (cannot be undone)
+DROP TABLE Employees;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between DELETE, TRUNCATE, and
+                                    DROP?"</p>
+                                <p><strong>You:</strong> "DELETE is a DML command that removes specific rows based on a
+                                    WHERE condition and can be rolled back. TRUNCATE is a DDL command that removes all
+                                    rows from a table quickly but cannot be rolled back and doesn't fire triggers. DROP
+                                    is also DDL and removes the entire table structure permanently. DELETE is slowest,
+                                    TRUNCATE is faster, and DROP is fastest."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between WHERE and HAVING?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>WHERE</th>
+                                        <th>HAVING</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purpose</td>
+                                        <td>Filters rows BEFORE grouping</td>
+                                        <td>Filters groups AFTER grouping</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Used with</td>
+                                        <td>Individual rows</td>
+                                        <td>Aggregate functions (COUNT, SUM, AVG)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Can use with GROUP BY?</td>
+                                        <td>Executes before GROUP BY</td>
+                                        <td>Executes after GROUP BY</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Can use aggregate functions?</td>
+                                        <td>❌ No</td>
+                                        <td>✅ Yes</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- WHERE: Filter individual rows
+SELECT * FROM Employees
+WHERE Salary > 50000;
+
+-- HAVING: Filter after grouping
+SELECT Department, AVG(Salary) as AvgSalary
+FROM Employees
+GROUP BY Department
+HAVING AVG(Salary) > 50000;
+
+-- Using both together
+SELECT Department, COUNT(*) as EmpCount
+FROM Employees
+WHERE Salary > 30000           -- Filter rows first
+GROUP BY Department
+HAVING COUNT(*) > 5;            -- Filter groups after</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between WHERE and HAVING?"</p>
+                                <p><strong>You:</strong> "WHERE is used to filter individual rows before any grouping
+                                    happens, while HAVING is used to filter groups after GROUP BY is applied. WHERE
+                                    cannot use aggregate functions, but HAVING can. For example, WHERE Salary > 50000
+                                    filters employees, while HAVING AVG(Salary) > 50000 filters departments based on
+                                    their average salary."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is DISTINCT?</h3>
+                        <div class="answer-content">
+                            <p><strong>DISTINCT</strong> is a keyword used in a SELECT statement to return only
+                                <strong>unique</strong> (different) values, removing duplicates from the result set.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Without DISTINCT (may have duplicates)
+SELECT Department FROM Employees;
+-- Result: HR, IT, HR, Sales, IT, HR
+
+-- With DISTINCT (unique values only)
+SELECT DISTINCT Department FROM Employees;
+-- Result: HR, IT, Sales
+
+-- DISTINCT with multiple columns
+SELECT DISTINCT Department, City FROM Employees;
+-- Returns unique combinations of Department and City</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Important Notes:</strong></p>
+                                <ul>
+                                    <li>DISTINCT applies to the entire row, not just one column</li>
+                                    <li>It can slow down queries on large datasets</li>
+                                    <li>NULL values are considered unique (only one NULL is returned)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is ORDER BY?</h3>
+                        <div class="answer-content">
+                            <p><strong>ORDER BY</strong> is used to sort the result set in <strong>ascending</strong>
+                                (ASC) or <strong>descending</strong> (DESC) order based on one or more columns.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Sort by Salary (ascending by default)
+SELECT * FROM Employees ORDER BY Salary;
+
+-- Sort by Salary (descending)
+SELECT * FROM Employees ORDER BY Salary DESC;
+
+-- Sort by multiple columns
+SELECT * FROM Employees 
+ORDER BY Department ASC, Salary DESC;
+-- First sort by Department (A-Z), then by Salary (high to low)
+
+-- Sort by column position
+SELECT Name, Salary FROM Employees ORDER BY 2 DESC;
+-- Sorts by the 2nd column (Salary)</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Default Behavior:</strong></p>
+                                <ul>
+                                    <li>Default order is <strong>ASC</strong> (ascending)</li>
+                                    <li>NULL values appear first in ASC, last in DESC</li>
+                                    <li>ORDER BY is applied as the <strong>last step</strong> in query execution</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is GROUP BY?</h3>
+                        <div class="answer-content">
+                            <p><strong>GROUP BY</strong> is used to group rows that have the same values in specified
+                                columns. It is typically used with <strong>aggregate functions</strong> (COUNT, SUM,
+                                AVG, MAX, MIN) to perform calculations on each group.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Count employees in each department
+SELECT Department, COUNT(*) as EmployeeCount
+FROM Employees
+GROUP BY Department;
+
+-- Average salary by department
+SELECT Department, AVG(Salary) as AvgSalary
+FROM Employees
+GROUP BY Department;
+
+-- Group by multiple columns
+SELECT Department, City, COUNT(*) as Count
+FROM Employees
+GROUP BY Department, City;
+
+-- With HAVING to filter groups
+SELECT Department, AVG(Salary) as AvgSalary
+FROM Employees
+GROUP BY Department
+HAVING AVG(Salary) > 50000;</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Important Rule:</strong></p>
+                                <p>Every column in the SELECT list must either:</p>
+                                <ul>
+                                    <li>Be in the GROUP BY clause, OR</li>
+                                    <li>Be inside an aggregate function (COUNT, SUM, etc.)</li>
+                                </ul>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is GROUP BY?"</p>
+                                <p><strong>You:</strong> "GROUP BY is used to group rows that have the same values in
+                                    specified columns. It's typically used with aggregate functions to perform
+                                    calculations on each group. For example, to find the average salary per department,
+                                    I would use SELECT Department, AVG(Salary) FROM Employees GROUP BY Department."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Joins Section -->
+                <section class="topic-section" id="joins">
+                    <h2 class="section-title">⭐ Joins (Very Important)</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a JOIN?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>JOIN</strong> is a SQL operation used to combine rows from two or more tables
+                                based on a related column between them. It allows you to retrieve data that is spread
+                                across multiple tables by establishing a relationship.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Why use JOINs?</strong></p>
+                                <ul>
+                                    <li>Data is normalized (split into multiple tables to avoid redundancy)</li>
+                                    <li>You need to see related information together (e.g., Employee name + Department
+                                        name)</li>
+                                    <li>JOINs are the backbone of relational databases</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic JOIN example
+SELECT Employees.Name, Departments.DepartmentName
+FROM Employees
+INNER JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a JOIN?"</p>
+                                <p><strong>You:</strong> "A JOIN is used to combine rows from two or more tables based
+                                    on a related column. It allows us to retrieve data that is stored across multiple
+                                    tables. For example, if I have an Employees table and a Departments table, I can use
+                                    a JOIN to display each employee's name alongside their department name."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Types of JOINs in SQL?</h3>
+                        <div class="answer-content">
+                            <p>There are <strong>four main types</strong> of JOINs in SQL:</p>
+
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>JOIN Type</th>
+                                        <th>Description</th>
+                                        <th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>INNER JOIN</td>
+                                        <td>Returns only matching rows from both tables</td>
+                                        <td>Only rows where the condition is TRUE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>LEFT JOIN</td>
+                                        <td>Returns all rows from left table + matching rows from right</td>
+                                        <td>Left table complete, right table has NULLs for non-matches</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RIGHT JOIN</td>
+                                        <td>Returns all rows from right table + matching rows from left</td>
+                                        <td>Right table complete, left table has NULLs for non-matches</td>
+                                    </tr>
+                                    <tr>
+                                        <td>FULL OUTER JOIN</td>
+                                        <td>Returns all rows from both tables</td>
+                                        <td>Everything, with NULLs where there's no match</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- INNER JOIN
+SELECT * FROM Employees e
+INNER JOIN Departments d ON e.DeptID = d.DeptID;
+
+-- LEFT JOIN
+SELECT * FROM Employees e
+LEFT JOIN Departments d ON e.DeptID = d.DeptID;
+
+-- RIGHT JOIN
+SELECT * FROM Employees e
+RIGHT JOIN Departments d ON e.DeptID = d.DeptID;
+
+-- FULL OUTER JOIN
+SELECT * FROM Employees e
+FULL OUTER JOIN Departments d ON e.DeptID = d.DeptID;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between INNER JOIN and LEFT JOIN?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>INNER JOIN</th>
+                                        <th>LEFT JOIN</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Returns</td>
+                                        <td>Only matching rows</td>
+                                        <td>All left table rows + matches from right</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Non-matching rows</td>
+                                        <td>Excluded</td>
+                                        <td>Included (with NULL for right table)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Use Case</td>
+                                        <td>When you only want related data</td>
+                                        <td>When you want everything from left table</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- INNER JOIN: Only employees who HAVE a department
+SELECT e.Name, d.DepartmentName
+FROM Employees e
+INNER JOIN Departments d ON e.DeptID = d.DeptID;
+
+-- LEFT JOIN: ALL employees (even those without a department)
+SELECT e.Name, d.DepartmentName
+FROM Employees e
+LEFT JOIN Departments d ON e.DeptID = d.DeptID;
+-- Employees without a department will show NULL for DepartmentName</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between INNER JOIN and LEFT
+                                    JOIN?"</p>
+                                <p><strong>You:</strong> "INNER JOIN returns only the rows where there is a match in
+                                    both tables. LEFT JOIN returns all rows from the left table and the matched rows
+                                    from the right table. If there's no match, the result will contain NULL for the
+                                    right table's columns. I use INNER JOIN when I only want related records, and LEFT
+                                    JOIN when I need to see all records from the primary table even if they don't have a
+                                    match."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between LEFT JOIN and RIGHT JOIN?</h3>
+                        <div class="answer-content">
+                            <p>The difference is which table is considered "complete":</p>
+
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>LEFT JOIN</th>
+                                        <th>RIGHT JOIN</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Complete Table</td>
+                                        <td>Left table (all rows)</td>
+                                        <td>Right table (all rows)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>NULL appears in</td>
+                                        <td>Right table columns</td>
+                                        <td>Left table columns</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Common Use</td>
+                                        <td>Very common</td>
+                                        <td>Rarely used (can swap tables and use LEFT)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- LEFT JOIN: All Employees (even without orders)
+SELECT e.Name, o.OrderID
+FROM Employees e
+LEFT JOIN Orders o ON e.EmployeeID = o.EmployeeID;
+
+-- RIGHT JOIN: All Orders (even without valid employee)
+SELECT e.Name, o.OrderID
+FROM Employees e
+RIGHT JOIN Orders o ON e.EmployeeID = o.EmployeeID;
+
+-- Note: These two are equivalent:
+-- A LEFT JOIN B  =  B RIGHT JOIN A</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between LEFT JOIN and RIGHT
+                                    JOIN?"</p>
+                                <p><strong>You:</strong> "LEFT JOIN returns all rows from the left table and matched
+                                    rows from the right table, with NULLs where there's no match. RIGHT JOIN does the
+                                    opposite—it returns all rows from the right table and matched rows from the left
+                                    table. In practice, RIGHT JOIN is rarely used because you can achieve the same
+                                    result by swapping the tables and using LEFT JOIN."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is FULL OUTER JOIN?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>FULL OUTER JOIN</strong> returns <strong>all rows</strong> when there is a
+                                match in either the left or the right table. It essentially combines the results of both
+                                LEFT JOIN and RIGHT JOIN.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Important Note for MySQL Users:</strong></p>
+                                <p>MySQL does <strong>not</strong> directly support the FULL OUTER JOIN syntax. You must
+                                    simulate it by combining a LEFT JOIN and a RIGHT JOIN using the UNION operator.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Standard Syntax (SQL Server / PostgreSQL / Oracle)
+SELECT Customers.Name, Orders.OrderID
+FROM Customers
+FULL OUTER JOIN Orders ON Customers.ID = Orders.CustomerID;
+
+-- MySQL Workaround (The "Union" Method)
+SELECT Customers.Name, Orders.OrderID
+FROM Customers
+LEFT JOIN Orders ON Customers.ID = Orders.CustomerID
+
+UNION
+
+SELECT Customers.Name, Orders.OrderID
+FROM Customers
+RIGHT JOIN Orders ON Customers.ID = Orders.CustomerID;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a FULL OUTER JOIN?"</p>
+                                <p><strong>You:</strong> "A FULL OUTER JOIN returns all records when there is a match in
+                                    either the left or the right table. It combines the result of both LEFT JOIN and
+                                    RIGHT JOIN. Rows that match are shown together, rows from the left table without a
+                                    match appear with NULLs for the right table columns, and vice versa. However, MySQL
+                                    does not support FULL OUTER JOIN directly, so I simulate it by taking the UNION of a
+                                    LEFT JOIN and a RIGHT JOIN."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is SELF JOIN?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>SELF JOIN</strong> is a regular join where a table is joined with
+                                <strong>itself</strong>. It is incredibly useful for comparing rows within the same
+                                table or dealing with hierarchical data (like finding an employee's manager in the same
+                                Employees table).</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic Self Join (Inner Join)
+-- List employees and their managers
+SELECT
+    e.Name AS EmployeeName,
+    m.Name AS ManagerName
+FROM Employees AS e
+INNER JOIN Employees AS m
+    ON e.ManagerID = m.EmployeeID;
+
+-- Self Join with Left Join
+-- List ALL employees and their managers (including the CEO)
+SELECT
+    e.Name AS EmployeeName,
+    m.Name AS ManagerName
+FROM Employees AS e
+LEFT JOIN Employees AS m
+    ON e.ManagerID = m.EmployeeID;
+
+-- Comparing Rows (Finding Duplicates)
+-- Find pairs of students who have the same score
+SELECT
+    A.StudentName AS Student1,
+    B.StudentName AS Student2,
+    A.Score
+FROM Students AS A
+INNER JOIN Students AS B
+    ON A.Score = B.Score
+    AND A.StudentID < B.StudentID;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a Self Join?"</p>
+                                <p><strong>You:</strong> "A Self Join is a regular join where a table is joined with
+                                    itself. It is primarily used to query hierarchical data or to compare rows within
+                                    the same table. Since we are referencing the same table twice, we must use aliases
+                                    to distinguish between the two instances. The most common example is an
+                                    Employee-Manager hierarchy where both employees and managers are stored in the same
+                                    Employees table. I would alias the table once as 'e' for Employee and again as 'm'
+                                    for Manager, then join them on e.ManagerID = m.EmployeeID."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Functions Section -->
+                <section class="topic-section" id="functions">
+                    <h2 class="section-title">⭐ Functions</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What are aggregate functions?</h3>
+                        <div class="answer-content">
+                            <p>Aggregate functions are special functions that take a <strong>collection of
+                                    values</strong> (usually a whole column) as input and calculate a <strong>single
+                                    summary value</strong> as output.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>The Big 5 Aggregate Functions:</strong></p>
+                                <ul>
+                                    <li><strong>COUNT():</strong> Counts the number of rows</li>
+                                    <li><strong>SUM():</strong> Adds up all the values</li>
+                                    <li><strong>AVG():</strong> Calculates the average</li>
+                                    <li><strong>MAX():</strong> Finds the highest value</li>
+                                    <li><strong>MIN():</strong> Finds the lowest value</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic Aggregation
+SELECT
+    COUNT(*) AS TotalStudents,
+    AVG(Score) AS AverageScore
+FROM Students;
+
+-- Grouped Aggregation (Most Common)
+SELECT
+    Department,
+    MAX(Salary) AS HighestSalary,
+    MIN(Salary) AS LowestSalary
+FROM Employees
+GROUP BY Department;
+
+-- Counting with Condition
+SELECT COUNT(DISTINCT ProductID) AS UniqueProductsSold
+FROM Sales;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are aggregate functions?"</p>
+                                <p><strong>You:</strong> "Aggregate functions are mathematical functions that take a set
+                                    of values—typically from a column—and perform a calculation to return a single
+                                    scalar value. The five most common aggregate functions are COUNT to count rows, SUM
+                                    to calculate totals, AVG to find averages, and MAX and MIN to find the largest and
+                                    smallest values. They are essentially the backbone of reporting queries, especially
+                                    when combined with GROUP BY."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What are string functions in SQL?</h3>
+                        <div class="answer-content">
+                            <p>String functions are built-in functions used to manipulate and transform <strong>text
+                                    data</strong> (strings). They allow you to combine text, extract parts of it,
+                                measure its length, or change its case.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Common MySQL String Functions:</strong></p>
+                                <ul>
+                                    <li><strong>CONCAT():</strong> Joins two or more strings together</li>
+                                    <li><strong>LENGTH():</strong> Returns the number of bytes (or characters) in a
+                                        string</li>
+                                    <li><strong>UPPER() / LOWER():</strong> Converts text to all uppercase or all
+                                        lowercase</li>
+                                    <li><strong>SUBSTRING():</strong> Extracts a specific portion of a string</li>
+                                    <li><strong>TRIM():</strong> Removes leading and trailing spaces</li>
+                                    <li><strong>REPLACE():</strong> Swaps specific text with new text</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Concatenation (Joining Strings)
+SELECT CONCAT(FirstName, ' ', LastName) AS FullName
+FROM Employees;
+
+-- Changing Case
+SELECT LOWER(Email) AS CleanEmail
+FROM Users;
+
+-- Substring (Extracting Text)
+SELECT SUBSTRING('2024-Semester1', 1, 4) AS Year;
+-- Output: "2024"
+
+-- Length
+SELECT Username
+FROM Users
+WHERE LENGTH(Password) < 8;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are string functions in SQL?"</p>
+                                <p><strong>You:</strong> "String functions are built-in tools in SQL used to manipulate
+                                    and process text data. Some of the most common string functions include CONCAT to
+                                    merge multiple strings, UPPER and LOWER to standardize text case, SUBSTRING to
+                                    extract specific parts of a string, TRIM to remove unwanted whitespace, and LENGTH
+                                    to find the number of characters in a string."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Subqueries & Views Section -->
+                <section class="topic-section" id="subqueries-views">
+                    <h2 class="section-title">⭐ Subqueries & Views</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a subquery?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>subquery</strong> (also known as a nested query or inner query) is a query
+                                embedded within another SQL query. It is primarily used to retrieve data that will be
+                                used by the main (outer) query as a condition or filter.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Types of Subqueries:</strong></p>
+                                <ul>
+                                    <li><strong>Scalar Subquery:</strong> Returns a single value (e.g., just the maximum
+                                        salary)</li>
+                                    <li><strong>Row Subquery:</strong> Returns a single row (e.g., details of one
+                                        specific employee)</li>
+                                    <li><strong>Table Subquery:</strong> Returns a whole table of data (often used in
+                                        the FROM clause)</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Scalar Subquery (Single Value)
+SELECT Name, Salary
+FROM Employees
+WHERE Salary > (SELECT AVG(Salary) FROM Employees);
+
+-- Subquery with IN (List of Values)
+SELECT CustomerName
+FROM Customers
+WHERE CustomerID IN (
+    SELECT CustomerID
+    FROM Orders
+    WHERE City = 'New York'
+);
+
+-- Subquery in FROM Clause (Derived Table)
+SELECT Department, AvgSalary
+FROM (
+    SELECT Department, AVG(Salary) as AvgSalary, COUNT(*) as EmpCount
+    FROM Employees
+    GROUP BY Department
+) AS DeptStats
+WHERE EmpCount > 5;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a subquery?"</p>
+                                <p><strong>You:</strong> "A subquery is a query embedded within another SQL query. The
+                                    inner query executes first, and its result is passed to the outer query to be used
+                                    as a filter or condition. For example, if I wanted to find all employees who earn
+                                    more than the company average, I would first use a subquery to calculate
+                                    AVG(Salary), and then use that result in the WHERE clause of my main query."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between subquery and join?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>JOIN</th>
+                                        <th>Subquery</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Purpose</td>
+                                        <td>Combines columns from multiple tables</td>
+                                        <td>Filters data based on another query</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output</td>
+                                        <td>Can display columns from both tables</td>
+                                        <td>Typically uses result for filtering only</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Performance</td>
+                                        <td>Generally faster for large datasets</td>
+                                        <td>Can be slower (especially correlated subqueries)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Use Case</td>
+                                        <td>When you need data from both tables</td>
+                                        <td>When you only need to filter based on another table</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- Using a JOIN (Displaying data from both tables)
+SELECT Students.Name, Courses.CourseName
+FROM Students
+INNER JOIN Courses ON Students.CourseID = Courses.CourseID;
+
+-- Using a SUBQUERY (Filtering based on another table)
+SELECT Name
+FROM Students
+WHERE CourseID IN (SELECT CourseID FROM Courses);</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between a Join and a Subquery?"
+                                </p>
+                                <p><strong>You:</strong> "A JOIN is used to combine columns from two or more tables into
+                                    a single result set. I use it when I need to display data from multiple tables
+                                    side-by-side. A Subquery is a nested query used primarily to filter or calculate
+                                    values for the main query. I use it when I need a condition based on another table
+                                    but don't necessarily need to display that table's data. In terms of performance,
+                                    JOINs are generally faster and more efficient for large datasets."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a view?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>View</strong> is a virtual table based on the result of an SQL query. It
+                                doesn't store data itself (usually); it just stores the query that fetches the data.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Why use Views?</strong></p>
+                                <ul>
+                                    <li><strong>Security:</strong> Hide sensitive columns (e.g., Salary, Password)</li>
+                                    <li><strong>Simplicity:</strong> Save complex queries as simple views</li>
+                                    <li><strong>Always Up-to-Date:</strong> Data in a view is always current from
+                                        underlying tables</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Creating a View (Hiding Sensitive Data)
+CREATE VIEW PublicEmployeeInfo AS
+SELECT EmployeeID, Name, Email
+FROM Employees;
+
+-- Now use the view
+SELECT * FROM PublicEmployeeInfo;
+
+-- Creating a View (Simplifying Complex Joins)
+CREATE VIEW StudentCourseList AS
+SELECT s.Name AS StudentName, c.CourseName
+FROM Students s
+JOIN Courses c ON s.CourseID = c.CourseID;
+
+-- Dropping a View
+DROP VIEW PublicEmployeeInfo;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a View?"</p>
+                                <p><strong>You:</strong> "A View is a virtual table based on the result-set of an SQL
+                                    statement. Unlike a regular table, it doesn't store data physically; it simply
+                                    stores the query definition. I use Views for two main reasons: Security—to restrict
+                                    access to specific rows or columns, and Simplicity—to encapsulate complex queries.
+                                    The data in a view is always up-to-date with the underlying tables."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is an index?</h3>
+                        <div class="answer-content">
+                            <p>An <strong>index</strong> is a data structure (usually a B-tree) that improves the speed
+                                of data retrieval operations on a table, much like the index at the back of a textbook.
+                            </p>
+
+                            <div class="highlight-box">
+                                <p><strong>Why use indexes?</strong></p>
+                                <ul>
+                                    <li><strong>Speed:</strong> Drastically faster SELECT queries (retrieval)</li>
+                                    <li><strong>Efficiency:</strong> Reduces disk I/O by avoiding full scans</li>
+                                </ul>
+                                <p><strong>The Trade-off:</strong></p>
+                                <ul>
+                                    <li><strong>Writes are Slower:</strong> INSERT, UPDATE, DELETE must update both
+                                        table and index</li>
+                                    <li><strong>Storage:</strong> Indexes take up extra disk space</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Creating an Index
+CREATE INDEX idx_email
+ON Users (Email);
+
+-- Creating a Unique Index
+CREATE UNIQUE INDEX idx_username
+ON Users (Username);
+
+-- Dropping an Index
+DROP INDEX idx_email ON Users;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is an index and why is it used?"</p>
+                                <p><strong>You:</strong> "An index is a database structure used to speed up the
+                                    retrieval of data from a table. We use indexes primarily to improve performance by
+                                    avoiding full table scans and to allow the database to find rows without checking
+                                    every single record. However, there is a trade-off: while indexes speed up reading
+                                    data, they slow down writing data because the database has to update the index every
+                                    time the data changes. They also consume additional storage space."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Normalization & Keys Section -->
+                <section class="topic-section" id="normalization">
+                    <h2 class="section-title">⭐ Normalization & Keys</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is normalization?</h3>
+                        <div class="answer-content">
+                            <p><strong>Normalization</strong> is the process of organizing data in a database to reduce
+                                redundancy (duplicates) and improve data integrity. It involves breaking down large
+                                tables into smaller, related tables.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>The Normal Forms (Levels of Organization):</strong></p>
+                                <ul>
+                                    <li><strong>1NF (First Normal Form):</strong> Each cell must contain a single value
+                                        (atomicity). No lists in a single cell.</li>
+                                    <li><strong>2NF (Second Normal Form):</strong> Must be in 1NF, and all non-key
+                                        columns must depend on the whole primary key (no partial dependency).</li>
+                                    <li><strong>3NF (Third Normal Form):</strong> Must be in 2NF, and non-key columns
+                                        should not depend on other non-key columns (no transitive dependency).</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Before Normalization (Bad Design)
+CREATE TABLE UnnormalizedStudent (
+    StudentID INT,
+    StudentName VARCHAR(100),
+    ClassName VARCHAR(50),
+    ClassRoom VARCHAR(10)
+);
+-- Issue: If 30 students are in 'Math', we repeat 'Room 101' 30 times.
+
+-- After Normalization (Good Design - 3NF)
+CREATE TABLE Classes (
+    ClassID INT PRIMARY KEY,
+    ClassName VARCHAR(50),
+    ClassRoom VARCHAR(10)
+);
+
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100),
+    ClassID INT,
+    FOREIGN KEY (ClassID) REFERENCES Classes(ClassID)
+);</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is Normalization?"</p>
+                                <p><strong>You:</strong> "Normalization is the process of organizing a database to
+                                    reduce data redundancy and improve data integrity. It involves breaking down a
+                                    large, complex table into smaller, related tables. The main goal is to ensure that
+                                    data is stored logically, so we don't have to update the same information in
+                                    multiple places. It is usually achieved by following Normal Forms: 1NF ensures
+                                    atomic values, 2NF ensures no partial dependencies, and 3NF ensures no transitive
+                                    dependencies. For most practical applications, reaching 3NF is considered
+                                    sufficient."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Types of normalization?</h3>
+                        <div class="answer-content">
+                            <p>Normalization is divided into several <strong>Normal Forms</strong>, each building on the
+                                rules of the previous one. The most critical ones are <strong>1NF, 2NF, 3NF, and
+                                    BCNF</strong>.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>1. First Normal Form (1NF):</strong></p>
+                                <p>Rule: "Atomic values only." No cell should hold a list of values. Each column must
+                                    have a unique name.</p>
+                                <p>Example: A student cannot have "Math, Science" in a single Subject column.</p>
+
+                                <p><strong>2. Second Normal Form (2NF):</strong></p>
+                                <p>Rule: "No Partial Dependency." Must be in 1NF. All non-key columns must depend on the
+                                    entire Primary Key, not just part of it.</p>
+                                <p>Context: This only applies if you have a "Composite Primary Key" (a key made of 2+
+                                    columns).</p>
+
+                                <p><strong>3. Third Normal Form (3NF):</strong></p>
+                                <p>Rule: "No Transitive Dependency." Must be in 2NF. Non-key columns should depend only
+                                    on the Primary Key, not on other non-key columns.</p>
+                                <p>Example: StudentID → ZipCode → City. Here, City depends on ZipCode, not directly on
+                                    StudentID.</p>
+
+                                <p><strong>4. Boyce-Codd Normal Form (BCNF):</strong></p>
+                                <p>Rule: A stricter version of 3NF. Every determinant must be a candidate key. It
+                                    handles rare edge cases that 3NF misses.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- 1NF Violation (Bad)
+CREATE TABLE StudentSubjects (
+    ID INT,
+    Subjects VARCHAR(100) -- Stores "Math, Science"
+);
+
+-- 1NF Solution (Good)
+CREATE TABLE StudentSubjects (
+    ID INT,
+    Subject VARCHAR(50) -- Stores "Math" in one row, "Science" in another
+);
+
+-- 3NF Violation (Bad)
+CREATE TABLE StudentAddress (
+    ID INT PRIMARY KEY,
+    ZipCode VARCHAR(10),
+    City VARCHAR(50) -- City depends on ZipCode, not just ID
+);
+
+-- 3NF Solution (Good)
+CREATE TABLE StudentLocation (
+    ID INT PRIMARY KEY,
+    ZipCode VARCHAR(10)
+);
+
+CREATE TABLE ZipCodes (
+    ZipCode VARCHAR(10) PRIMARY KEY,
+    City VARCHAR(50)
+);</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are the different types of Normalization?"</p>
+                                <p><strong>You:</strong> "Normalization is divided into several Normal Forms, each
+                                    building on the rules of the previous one. First Normal Form (1NF) ensures
+                                    atomicity—every cell must contain a single value. Second Normal Form (2NF)
+                                    eliminates partial dependencies, requiring that all non-key attributes depend on the
+                                    entire primary key. Third Normal Form (3NF) eliminates transitive dependencies,
+                                    ensuring that non-key attributes depend only on the primary key. Finally, BCNF is a
+                                    stricter version of 3NF. In my experience, achieving 3NF is usually sufficient for
+                                    most applications."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is denormalization?</h3>
+                        <div class="answer-content">
+                            <p><strong>Denormalization</strong> is the strategic process of adding redundancy (duplicate
+                                data) back into a normalized database to improve read performance.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Why use it?</strong></p>
+                                <ul>
+                                    <li><strong>Goal:</strong> Speed up SELECT queries (reads) by reducing the need for
+                                        complex joins</li>
+                                    <li><strong>Cost:</strong> Slower INSERT and UPDATE queries (writes) because you
+                                        have to update the same data in multiple places</li>
+                                    <li><strong>When to use:</strong> Typically in Data Warehouses (OLAP) or for heavy
+                                        reporting where you read data millions of times but write it rarely</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Normalized (Slow Read)
+SELECT COUNT(*) FROM Posts WHERE UserID = 101;
+-- This runs every time a profile page loads
+
+-- Denormalized (Fast Read)
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY,
+    UserName VARCHAR(50),
+    PostCount INT DEFAULT 0 -- Redundant data
+);
+
+SELECT PostCount FROM Users WHERE UserID = 101;
+-- Query is now instant (no counting needed)</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is Denormalization?"</p>
+                                <p><strong>You:</strong> "Denormalization is a database optimization technique where we
+                                    intentionally add redundant data to a normalized database to improve read
+                                    performance. While normalization focuses on reducing redundancy to maintain data
+                                    integrity, denormalization focuses on speed. By duplicating data or pre-calculating
+                                    values, we can reduce the number of complex joins needed for frequent queries. For
+                                    example, instead of calculating a user's Follower Count by joining and counting the
+                                    Followers table, we might store that count directly in the Users table."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is candidate key?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>Candidate Key</strong> is any column (or set of columns) that could qualify as
+                                a Primary Key because it is unique and not null.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key Points:</strong></p>
+                                <ul>
+                                    <li>Think of these as "Candidates for the position of Primary Key"</li>
+                                    <li>A table might have multiple unique fields: StudentID, Email,
+                                        SocialSecurityNumber</li>
+                                    <li>All three are Candidate Keys</li>
+                                    <li>You pick ONE to be the Primary Key. The others remain as "Alternate Keys"</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Candidate Keys Example
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY,      -- Selected Candidate Key
+    Email VARCHAR(100) UNIQUE,   -- Candidate Key (Alternate)
+    Phone VARCHAR(20) UNIQUE,    -- Candidate Key (Alternate)
+    Name VARCHAR(50)
+);</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is composite key?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>Composite Key</strong> is a key that consists of two or more columns combined.
+                                Sometimes, a single column isn't enough to be unique.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Composite Key Example
+CREATE TABLE StudentGrades (
+    StudentID INT,
+    CourseID INT,
+    Grade CHAR(1),
+    PRIMARY KEY (StudentID, CourseID) -- Composite Primary Key
+);
+-- This ensures that Student 101 can only have ONE grade for Course 101</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a Candidate Key and a Composite Key?"</p>
+                                <p><strong>You:</strong> "A Candidate Key is a column, or a set of columns, that can
+                                    uniquely identify a record in a table. For example, in an Employee table, both
+                                    EmployeeID and SocialSecurityNumber are candidate keys because they are unique. We
+                                    pick one to be the Primary Key, and the others become Alternate Keys. A Composite
+                                    Key is a key that consists of two or more columns combined. We use this when a
+                                    single column isn't enough to identify a record uniquely, like in a StudentCourses
+                                    table where the combination of StudentID and CourseID serves as a Composite Primary
+                                    Key."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Transactions Section -->
+                <section class="topic-section" id="transactions">
+                    <h2 class="section-title">⭐ Transactions</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a transaction?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>transaction</strong> is a single logical unit of work that contains one or more
+                                SQL operations. A transaction must be "all or nothing"—either every step succeeds, or
+                                none of them happen.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Example: Money Transfer</strong></p>
+                                <p>Transferring money involves two steps:</p>
+                                <ul>
+                                    <li>Subtract $100 from Account A</li>
+                                    <li>Add $100 to Account B</li>
+                                </ul>
+                                <p>If the power goes out after step 1 but before step 2, $100 simply disappears. A
+                                    Transaction prevents this by bundling both steps together.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- A Basic Transaction (Money Transfer)
+START TRANSACTION;
+
+UPDATE Accounts
+SET Balance = Balance - 100
+WHERE AccountID = 'A';
+
+UPDATE Accounts
+SET Balance = Balance + 100
+WHERE AccountID = 'B';
+
+COMMIT; -- If both steps work, save permanently
+
+-- Handling Errors (Rollback)
+START TRANSACTION;
+
+UPDATE Inventory SET Stock = Stock - 1 WHERE ItemID = 101;
+
+-- Oops, error!
+ROLLBACK; -- Cancel everything</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a transaction?"</p>
+                                <p><strong>You:</strong> "A transaction is a single logical unit of work that typically
+                                    consists of multiple database operations. The defining characteristic is that it is
+                                    atomic—meaning it follows the 'all-or-nothing' principle. For example, in a bank
+                                    transfer, deducting money from one account and adding it to another must happen
+                                    together. If the second step fails, the first step must be undone. To ensure data
+                                    integrity, transactions follow the ACID properties: Atomicity, Consistency,
+                                    Isolation, and Durability. In MySQL, I manage this using START TRANSACTION, COMMIT,
+                                    and ROLLBACK commands."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What are ACID properties?</h3>
+                        <div class="answer-content">
+                            <p><strong>ACID</strong> stands for Atomicity, Consistency, Isolation, and Durability. These
+                                are the four key properties that guarantee database transactions are processed reliably,
+                                ensuring data integrity even during crashes or errors.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>1. Atomicity (All or Nothing):</strong></p>
+                                <p>A transaction is treated as a single "atom" or unit. Either all steps happen
+                                    successfully, or none of them happen. If it crashes, it "Rolls Back" to the start.
+                                </p>
+
+                                <p><strong>2. Consistency (Rules are Sacred):</strong></p>
+                                <p>The database must go from one valid state to another. It cannot break any rules
+                                    (constraints like Unique Keys, Foreign Keys). A transaction that results in an
+                                    invalid state will be rejected.</p>
+
+                                <p><strong>3. Isolation (No Peeking):</strong></p>
+                                <p>Transactions running at the same time (concurrently) should not interfere with each
+                                    other. One user shouldn't see the half-finished work of another user.</p>
+
+                                <p><strong>4. Durability (Saved Forever):</strong></p>
+                                <p>Once a transaction says "Success" (Commit), the data is saved permanently, even if
+                                    the power plug is pulled out one second later. This is usually handled by
+                                    "Write-Ahead Logs".</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Example demonstrating ACID
+START TRANSACTION;
+
+-- Atomicity: Both updates must succeed together
+UPDATE Accounts SET Balance = Balance - 100 WHERE ID = 1;
+UPDATE Accounts SET Balance = Balance + 100 WHERE ID = 2;
+
+-- Consistency: If ID 2 doesn't exist (FK violation), the whole thing fails.
+
+COMMIT; -- Durability: Once this runs, the changes are permanent.</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are the ACID properties?"</p>
+                                <p><strong>You:</strong> "ACID stands for Atomicity, Consistency, Isolation, and
+                                    Durability. Atomicity ensures the all-or-nothing rule—a transaction is treated as a
+                                    single unit. Consistency ensures that a transaction brings the database from one
+                                    valid state to another. Isolation ensures that concurrent transactions happen
+                                    independently without interference. Durability guarantees that once a transaction is
+                                    committed, the changes are permanent and will survive a system failure. Together,
+                                    these properties prevent data corruption and ensure integrity in critical systems."
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is COMMIT?</h3>
+                        <div class="answer-content">
+                            <p><strong>COMMIT</strong> is used to permanently save the changes made during the current
+                                transaction. Once executed, the changes are written to the database and cannot be
+                                undone.</p>
+
+                            <div class="code-block">
+                                <pre><code>START TRANSACTION;
+
+DELETE FROM Students WHERE StudentID = 101;
+
+COMMIT; -- The student is gone forever.</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is ROLLBACK?</h3>
+                        <div class="answer-content">
+                            <p><strong>ROLLBACK</strong> is the undo button. It reverts all changes made since the start
+                                of the transaction (or the last commit), restoring the database to its previous state.
+                            </p>
+
+                            <div class="code-block">
+                                <pre><code>START TRANSACTION;
+
+DELETE FROM Students WHERE StudentID = 101;
+
+ROLLBACK; -- The student is back. Nothing happened.</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is SAVEPOINT?</h3>
+                        <div class="answer-content">
+                            <p><strong>SAVEPOINT</strong> creates an intermediate marker or 'checkpoint' within a
+                                transaction. This allows us to perform a partial rollback—undoing changes only back to
+                                that specific point without discarding the entire transaction.</p>
+
+                            <div class="code-block">
+                                <pre><code>START TRANSACTION;
+
+INSERT INTO Classes (ClassName) VALUES ('Math 101');
+SAVEPOINT class_created; -- Quick Save 1
+
+INSERT INTO Students (Name, ClassID) VALUES ('John', 1);
+
+-- Oops! Wrong student name.
+ROLLBACK TO SAVEPOINT class_created;
+
+-- Now add the correct student
+INSERT INTO Students (Name, ClassID) VALUES ('Jane', 1);
+
+COMMIT;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What are COMMIT, ROLLBACK, and SAVEPOINT?"</p>
+                                <p><strong>You:</strong> "These are Transaction Control Language (TCL) commands. COMMIT
+                                    is used to permanently save the changes made during the current transaction. Once
+                                    executed, the changes cannot be undone. ROLLBACK reverts all changes made since the
+                                    start of the transaction, restoring the database to its previous state. SAVEPOINT
+                                    creates an intermediate checkpoint within a transaction, allowing us to perform a
+                                    partial rollback—undoing changes only back to that specific point without discarding
+                                    the entire transaction."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Window Functions Section -->
+                <section class="topic-section" id="window-functions">
+                    <h2 class="section-title">⭐ Window Functions</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What is a window function?</h3>
+                        <div class="answer-content">
+                            <p>A <strong>Window Function</strong> performs a calculation across a set of table rows that
+                                are related to the current row. Unlike regular aggregate functions (like SUM or COUNT
+                                with GROUP BY), window functions do not collapse rows into a single summary row.
+                                Instead, they keep all original rows and add a new column with the calculated result.
+                            </p>
+
+                            <div class="highlight-box">
+                                <p><strong>Key Keywords:</strong></p>
+                                <ul>
+                                    <li><strong>OVER():</strong> This keyword signals that you are using a window
+                                        function</li>
+                                    <li><strong>PARTITION BY:</strong> Divides rows into groups (like GROUP BY but
+                                        without hiding rows)</li>
+                                    <li><strong>ORDER BY:</strong> Sorts rows within that partition (crucial for ranking
+                                        or running totals)</li>
+                                </ul>
+
+                                <p><strong>Common Types:</strong></p>
+                                <ul>
+                                    <li>Ranking: RANK(), DENSE_RANK(), ROW_NUMBER()</li>
+                                    <li>Aggregation: SUM(), AVG(), COUNT() (used with OVER)</li>
+                                    <li>Value: LAG() (look at previous row), LEAD() (look at next row)</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Assigning a Rank (Row Number)
+SELECT
+    Name,
+    Department,
+    Salary,
+    ROW_NUMBER() OVER (PARTITION BY Department ORDER BY Salary DESC) AS Rank
+FROM Employees;
+
+-- Running Total
+SELECT
+    Date,
+    DailySales,
+    SUM(DailySales) OVER (ORDER BY Date) AS RunningTotal
+FROM Sales;
+
+-- Comparing to Previous Row (LAG)
+SELECT
+    Date,
+    Sales,
+    LAG(Sales) OVER (ORDER BY Date) AS PreviousDaySales
+FROM DailySales;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is a Window Function?"</p>
+                                <p><strong>You:</strong> "A Window Function performs a calculation across a set of table
+                                    rows that are related to the current row. The key difference between a Window
+                                    Function and a standard Aggregate Function is that window functions do not collapse
+                                    the result set. They allow us to calculate aggregates while still keeping the
+                                    individual rows visible. We define the window using the OVER() clause, which can use
+                                    PARTITION BY to divide rows into groups and ORDER BY to sort the rows within those
+                                    groups."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between GROUP BY and window functions</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>GROUP BY</th>
+                                        <th>Window Functions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Rows in Result</td>
+                                        <td>Collapses multiple rows into one</td>
+                                        <td>Retains all original rows</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Purpose</td>
+                                        <td>Create summary reports</td>
+                                        <td>Row-level analysis with context</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dimensionality</td>
+                                        <td>N rows → M rows (reduced)</td>
+                                        <td>N rows → N rows (same)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Use Case</td>
+                                        <td>High-level dashboards</td>
+                                        <td>Rankings, running totals, comparisons</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- GROUP BY (Summary View)
+SELECT Department, SUM(Salary) as TotalSalary
+FROM Employees
+GROUP BY Department;
+-- Output: 3 rows (one per department)
+
+-- Window Function (Detailed View)
+SELECT
+    Name,
+    Department,
+    Salary,
+    SUM(Salary) OVER (PARTITION BY Department) as DeptTotalSalary
+FROM Employees;
+-- Output: 100 rows (one for each employee)</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between GROUP BY and Window
+                                    Functions?"</p>
+                                <p><strong>You:</strong> "GROUP BY aggregates data by collapsing multiple rows into a
+                                    single summary row. If I group 100 employees by department, I end up with only one
+                                    row per department. Window Functions perform calculations across a set of rows
+                                    without collapsing them. They allow me to add a summary column to every single row
+                                    in the original dataset. So, I use GROUP BY when I need a high-level summary report,
+                                    and I use Window Functions when I need to compare individual records against those
+                                    summ aries."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">What does OVER() do?</h3>
+                        <div class="answer-content">
+                            <p>The <strong>OVER()</strong> clause is used to define the "window" (or subset of rows)
+                                that the function should operate on. Without OVER(), a function like SUM() is just a
+                                regular aggregate function that collapses rows. With OVER(), it becomes a window
+                                function that keeps rows visible while calculating a value across them.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Inside OVER() you can use three sub-clauses:</strong></p>
+                                <ul>
+                                    <li><strong>PARTITION BY:</strong> "Groups" the rows (e.g., "Calculate the rank
+                                        within each department")</li>
+                                    <li><strong>ORDER BY:</strong> "Sorts" the rows (e.g., "Calculate the running total
+                                        from Jan 1st to Dec 31st")</li>
+                                    <li><strong>ROWS/RANGE:</strong> "Frames" the rows (e.g., "Look at the 3 rows before
+                                        the current one")</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Empty OVER() - window is entire result set
+SELECT
+    Name,
+    Salary,
+    AVG(Salary) OVER() as CompanyAvgSalary
+FROM Employees;
+
+-- OVER(PARTITION BY ...) - window restricted to category
+SELECT
+    Name,
+    Department,
+    Salary,
+    AVG(Salary) OVER(PARTITION BY Department) as DeptAvgSalary
+FROM Employees;
+
+-- OVER(ORDER BY ...) - creates growing window
+SELECT
+    Date,
+    Sales,
+    SUM(Sales) OVER(ORDER BY Date) as RunningTotal
+FROM DailySales;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What does the OVER() clause do?"</p>
+                                <p><strong>You:</strong> "The OVER() clause is used to define the window or set of rows
+                                    that a window function operates on. It converts a standard aggregate function into a
+                                    window function, allowing us to calculate values like running totals or rankings
+                                    without collapsing the original rows. Inside OVER, we typically use PARTITION BY to
+                                    divide the result set into specific groups and ORDER BY to sort the rows within
+                                    those partitions. If used with empty parentheses OVER(), it treats the entire result
+                                    set as a single window."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">ROW_NUMBER()</h3>
+                        <div class="answer-content">
+                            <p><strong>ROW_NUMBER()</strong> is a window function used to assign a unique sequential
+                                integer to rows within a result set. It always starts at 1 and increases by 1 for each
+                                row. The order is determined by the ORDER BY clause inside the OVER() function.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Use Cases:</strong></p>
+                                <ul>
+                                    <li><strong>Pagination:</strong> "Give me rows 11 to 20" (Page 2)</li>
+                                    <li><strong>Removing Duplicates:</strong> "Keep only the first entry for this
+                                        customer"</li>
+                                    <li><strong>Ranking:</strong> "Who are the top 3 employees?" (Without skipping ranks
+                                        for ties)</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic Numbering
+SELECT
+    Name,
+    Salary,
+    ROW_NUMBER() OVER (ORDER BY Salary DESC) AS Rank
+FROM Employees;
+
+-- Numbering with Partitions
+SELECT
+    Name,
+    Department,
+    Salary,
+    ROW_NUMBER() OVER (PARTITION BY Department ORDER BY Salary DESC) AS Rank
+FROM Employees;
+
+-- Finding Duplicates (Advanced)
+SELECT * FROM (
+    SELECT
+        OrderID, CustomerID, OrderDate,
+        ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY OrderDate DESC) as rn
+    FROM Orders
+) AS RankedOrders
+WHERE rn = 1;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "Explain ROW_NUMBER()."</p>
+                                <p><strong>You:</strong> "ROW_NUMBER() is a window function that assigns a unique,
+                                    sequential integer to each row in a result set. It starts at 1 and increments by 1
+                                    for each subsequent row. Unlike RANK(), ROW_NUMBER() does not handle ties by giving
+                                    them the same rank; it forces a unique number for every row. We use it with OVER()
+                                    clause, specifying ORDER BY to determine the sequence and optionally PARTITION BY to
+                                    reset the counter for different groups. I frequently use it for pagination or
+                                    deduplication tasks."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">RANK() vs DENSE_RANK()</h3>
+                        <div class="answer-content">
+                            <p>The difference between <strong>RANK()</strong> and <strong>DENSE_RANK()</strong> is how
+                                they handle ties:</p>
+                            <ul>
+                                <li><strong>RANK():</strong> Skips numbers if there is a tie (1, 1, 3, 4...). Gaps
+                                    appear.</li>
+                                <li><strong>DENSE_RANK():</strong> Does NOT skip numbers if there is a tie (1, 1, 2,
+                                    3...). No gaps appear.</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <p><strong>Olympics Example:</strong></p>
+                                <p><strong>RANK() logic:</strong></p>
+                                <ul>
+                                    <li>Person A: Gold (Rank 1)</li>
+                                    <li>Person B: Gold (Rank 1)</li>
+                                    <li>Person C: Bronze (Rank 3) - Rank 2 is skipped</li>
+                                </ul>
+                                <p><strong>DENSE_RANK() logic:</strong></p>
+                                <ul>
+                                    <li>Person A: Gold (Rank 1)</li>
+                                    <li>Person B: Gold (Rank 1)</li>
+                                    <li>Person C: Silver (Rank 2) - Rank 2 is NOT skipped</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- RANK() (Gaps)
+SELECT
+    Name,
+    Score,
+    RANK() OVER (ORDER BY Score DESC) as 'Rank'
+FROM Players;
+-- Result: Alice(100,1), Bob(100,1), Charlie(90,3)
+
+-- DENSE_RANK() (No Gaps)
+SELECT
+    Name,
+    Score,
+    DENSE_RANK() OVER (ORDER BY Score DESC) as 'DenseRank'
+FROM Players;
+-- Result: Alice(100,1), Bob(100,1), Charlie(90,2)</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between RANK and DENSE_RANK?"
+                                </p>
+                                <p><strong>You:</strong> "Both RANK() and DENSE_RANK() are window functions used to
+                                    assign a rank to rows based on an ordered column. The key difference lies in how
+                                    they handle ties. RANK() leaves gaps in the ranking sequence when there are ties.
+                                    For example, if two items tie for first place, they both get Rank 1, but the next
+                                    item gets Rank 3. DENSE_RANK() does not leave gaps—if two items tie for first place,
+                                    they both get Rank 1, and the next item gets Rank 2. I choose DENSE_RANK() when I
+                                    want to find the Second Highest Salary without accidentally skipping rank 2."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Basic PARTITION BY</h3>
+                        <div class="answer-content">
+                            <p><strong>PARTITION BY</strong> is a clause used inside a window function (like OVER()) to
+                                divide the result set into groups (partitions) so that a calculation can be performed
+                                separately for each group.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>How it works:</strong></p>
+                                <ul>
+                                    <li><strong>Without Partition By:</strong> AVG(Salary) OVER() calculates the average
+                                        for the entire company</li>
+                                    <li><strong>With Partition By:</strong> AVG(Salary) OVER(PARTITION BY Department)
+                                        calculates the average for each department separately</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic Partitioning (Department Average)
+SELECT
+    Name,
+    Department,
+    Salary,
+    AVG(Salary) OVER (PARTITION BY Department) AS DeptAvgSalary
+FROM Employees;
+
+-- Partitioning with Ranking
+SELECT
+    Name,
+    Department,
+    Salary,
+    RANK() OVER (PARTITION BY Department ORDER BY Salary DESC) AS RankInDept
+FROM Employees;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "Explain the basic use of PARTITION BY."</p>
+                                <p><strong>You:</strong> "PARTITION BY is used inside the OVER() clause of a window
+                                    function. Its purpose is to divide the result set into partitions or groups so that
+                                    the window function is applied to each partition independently. It is very similar
+                                    to GROUP BY, but with one key difference: it does not collapse the rows. For
+                                    example, if I want to display every employee's salary alongside the average salary
+                                    of their specific department, I would use AVG(Salary) OVER (PARTITION BY
+                                    Department)."</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Practical Scenario-Based Section -->
+                <section class="topic-section" id="practical">
+                    <h2 class="section-title">⭐ Practical / Scenario-Based</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">How do you find duplicate records in SQL?</h3>
+                        <div class="answer-content">
+                            <p>To find duplicate records, you typically use the <strong>GROUP BY</strong> clause
+                                combined with <strong>HAVING COUNT(*) > 1</strong>.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Finding Duplicates
+-- Find all emails that appear more than once
+SELECT Email, COUNT(*) as Count
+FROM Users
+GROUP BY Email
+HAVING COUNT(*) > 1;
+
+-- Finding Duplicate Rows (All Columns)
+-- Find duplicates based on multiple columns
+SELECT Name, City, COUNT(*)
+FROM Users
+GROUP BY Name, City
+HAVING COUNT(*) > 1;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "How do you find duplicate records in SQL?"</p>
+                                <p><strong>You:</strong> "To find duplicate records, I use the GROUP BY clause combined
+                                    with the HAVING clause. I group the data by the column that defines uniqueness, such
+                                    as Email or Username. Then, I use HAVING COUNT(*) > 1 to filter and return only
+                                    those groups that have more than one entry."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">How do you fetch the second highest salary?</h3>
+                        <div class="answer-content">
+                            <p>There are multiple ways to fetch the second highest salary:</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Method 1: LIMIT/OFFSET (Best for MySQL)
+SELECT Salary
+FROM Employees
+ORDER BY Salary DESC
+LIMIT 1 OFFSET 1;
+
+-- Method 2: Subquery (Generic SQL)
+SELECT MAX(Salary)
+FROM Employees
+WHERE Salary < (SELECT MAX(Salary) FROM Employees);
+
+-- Method 3: Dense Rank (Handling Ties)
+SELECT DISTINCT Salary
+FROM (
+    SELECT Salary, DENSE_RANK() OVER (ORDER BY Salary DESC) as RankVal
+    FROM Employees
+) as RankedSalaries
+WHERE RankVal = 2;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "How do you fetch the second highest salary?"</p>
+                                <p><strong>You:</strong> "The simplest approach in MySQL is using LIMIT and OFFSET. I
+                                    would order the salaries in descending order, set the limit to 1, and offset by 1 to
+                                    skip the highest salary. However, if there are duplicate salaries, a safer approach
+                                    is to use a subquery: SELECT MAX(Salary) WHERE Salary < (SELECT MAX(Salary)). If I
+                                        have access to window functions, using DENSE_RANK() is the most robust solution
+                                        as it correctly handles ties without skipping ranks."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">How do you delete duplicate rows?</h3>
+                        <div class="answer-content">
+                            <p><strong>With Window Functions:</strong></p>
+                            <div class="code-block">
+                                <pre><code>-- Using CTE & Window Function
+WITH DuplicateCTE AS (
+    SELECT
+        UserID,
+        ROW_NUMBER() OVER (
+            PARTITION BY Email
+            ORDER BY UserID ASC
+        ) AS RowNum
+    FROM Users
+)
+DELETE FROM Users
+WHERE UserID IN (
+    SELECT UserID FROM DuplicateCTE WHERE RowNum > 1
+);</code></pre>
+                            </div>
+
+                            <p><strong>Without Window Functions (Self Join):</strong></p>
+                            <div class="code-block">
+                                <pre><code>-- Using Self Join
+DELETE t1
+FROM Users t1
+INNER JOIN Users t2
+WHERE
+    t1.Email = t2.Email       -- Same data (duplicate)
+    AND t1.ID > t2.ID;        -- t1 has higher ID (newer duplicate)</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "How do you delete duplicate rows without using window
+                                    functions?"</p>
+                                <p><strong>You:</strong> "Without window functions, the most common approach is to use a
+                                    Self Join. I would write a DELETE statement that joins the table to itself. The
+                                    condition for the join would be that the non-unique columns match, but the unique ID
+                                    is different. Specifically, I would check where the ID of the first instance is
+                                    greater than the ID of the second instance. By deleting the rows with the greater
+                                    IDs, I ensure that I keep only the row with the lowest ID—the oldest or original
+                                    record."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between CHAR and VARCHAR?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>CHAR</th>
+                                        <th>VARCHAR</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Length</td>
+                                        <td>Fixed-length</td>
+                                        <td>Variable-length</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Storage</td>
+                                        <td>Always uses declared length</td>
+                                        <td>Uses actual length + 1-2 bytes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Padding</td>
+                                        <td>Pads with spaces</td>
+                                        <td>No padding</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Speed</td>
+                                        <td>Slightly faster (fixed jumps)</td>
+                                        <td>Slightly slower</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Use Case</td>
+                                        <td>Fixed-length data (Country codes, Gender)</td>
+                                        <td>Variable-length data (Names, Emails)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- Defining Tables
+CREATE TABLE UserData (
+    CountryCode CHAR(3),         -- Always 3 letters (e.g., 'USA')
+    FullName VARCHAR(100)        -- Varies from "Jo" to long names
+);
+
+-- Storage Comparison
+-- Input: "Hi"
+-- CHAR(5): Stores "Hi   " (5 bytes used)
+-- VARCHAR(5): Stores "Hi" + length byte (3 bytes used)</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between CHAR and VARCHAR?"</p>
+                                <p><strong>You:</strong> "CHAR is a fixed-length data type. If I declare CHAR(10), it
+                                    will always consume 10 bytes of storage, padding with spaces if needed. It is
+                                    generally faster for retrieval but less space-efficient. I use it for fixed-length
+                                    data like country codes. VARCHAR is a variable-length data type. If I declare
+                                    VARCHAR(10) and store 'Apple', it only uses 5 bytes plus length information. It
+                                    saves storage space but has a slight performance overhead. I use it for
+                                    variable-length data like names or emails."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">How do you optimize SQL queries?</h3>
+                        <div class="answer-content">
+                            <div class="highlight-box">
+                                <p><strong>Key Optimization Techniques:</strong></p>
+                                <ul>
+                                    <li><strong>1. Avoid SELECT *:</strong> Only fetch columns you need</li>
+                                    <li><strong>2. Use Indexes:</strong> Create indexes on frequently queried columns
+                                    </li>
+                                    <li><strong>3. Avoid Functions on Columns:</strong> Don't use WHERE YEAR(date) =
+                                        2023</li>
+                                    <li><strong>4. Use JOINs over Subqueries:</strong> Generally better optimized</li>
+                                    <li><strong>5. Use LIMIT:</strong> Always limit results when possible</li>
+                                    <li><strong>6. Use EXPLAIN:</strong> Analyze query execution plan</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- BAD: SELECT *
+SELECT * FROM Employees;
+
+-- GOOD: Specific columns
+SELECT Name, Email FROM Employees;
+
+-- BAD: Function on indexed column
+SELECT * FROM Orders WHERE YEAR(OrderDate) = 2023;
+
+-- GOOD: Index-friendly
+SELECT * FROM Orders 
+WHERE OrderDate BETWEEN '2023-01-01' AND '2023-12-31';
+
+-- Create Index
+CREATE INDEX idx_email ON Users(Email);
+
+-- Analyze Query
+EXPLAIN SELECT * FROM Users WHERE Email = 'john@test.com';</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "How do you optimize SQL queries?"</p>
+                                <p><strong>You:</strong> "There are several strategies I use: First, I avoid SELECT *
+                                    and only specify the columns I need. Second, I ensure that columns frequently used
+                                    in WHERE, JOIN, and ORDER BY clauses are properly indexed. Third, I avoid using
+                                    functions on columns in the WHERE clause as this invalidates the index. Fourth, I
+                                    prefer JOIN over correlated subqueries where possible. Fifth, I use the EXPLAIN
+                                    command to analyze the query execution plan and identify bottlenecks."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">How do you implement "If-Else" logic in SQL? (CASE Statement)</h3>
+                        <div class="answer-content">
+                            <p>In SQL, you use the <strong>CASE</strong> statement to implement conditional logic
+                                (if-else). It allows you to evaluate conditions row-by-row and return specific values.
+                            </p>
+
+                            <div class="code-block">
+                                <pre><code>-- Basic CASE Statement
+SELECT
+    StudentName,
+    Score,
+    CASE
+        WHEN Score >= 90 THEN 'A'
+        WHEN Score >= 80 THEN 'B'
+        WHEN Score >= 70 THEN 'C'
+        ELSE 'F'
+    END AS Grade
+FROM Students;
+
+-- CASE in WHERE clause
+SELECT Name, Salary
+FROM Employees
+WHERE CASE
+    WHEN Department = 'IT' THEN Salary > 50000
+    WHEN Department = 'HR' THEN Salary > 40000
+    ELSE Salary > 30000
+END;
+
+-- Update with CASE
+UPDATE Employees
+SET Bonus = CASE
+    WHEN Salary > 100000 THEN 10000
+    WHEN Salary > 50000 THEN 5000
+    ELSE 1000
+END;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "How do you handle conditional logic in SQL?"</p>
+                                <p><strong>You:</strong> "I use the CASE statement. It allows me to evaluate conditions
+                                    row-by-row and return specific values, similar to if-else blocks in programming. I
+                                    typically use it to categorize data, like grouping salaries into High, Medium, and
+                                    Low buckets directly in the SELECT clause."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Difference between UNION and UNION ALL?</h3>
+                        <div class="answer-content">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>UNION</th>
+                                        <th>UNION ALL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Duplicates</td>
+                                        <td>Removes duplicates</td>
+                                        <td>Keeps duplicates</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Speed</td>
+                                        <td>Slower (sorts and filters)</td>
+                                        <td>Faster (just appends)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Use Case</td>
+                                        <td>When you want unique results</td>
+                                        <td>When duplicates are okay or expected</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="code-block">
+                                <pre><code>-- UNION: No duplicates
+SELECT Name FROM Students
+UNION
+SELECT Name FROM Teachers;
+
+-- UNION ALL: Including duplicates
+SELECT Name FROM Students
+UNION ALL
+SELECT Name FROM Teachers;</code></pre>
+                            </div>
+
+                            <div class="interview-script">
+                                <h4>Interview Script</h4>
+                                <p><strong>Interviewer:</strong> "What is the difference between UNION and UNION ALL?"
+                                </p>
+                                <p><strong>You:</strong> "Both operators combine the result sets of two or more SELECT
+                                    queries. The key difference is that UNION removes duplicate rows from the final
+                                    result, whereas UNION ALL includes all rows, including duplicates. Because UNION
+                                    requires an extra step to sort and filter duplicates, UNION ALL is generally faster
+                                    and preferred if we know the data is unique or if we specifically want to see
+                                    duplicates."</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Pattern Matching (Wildcards)</h3>
+                        <div class="answer-content">
+                            <p>You use the <strong>LIKE</strong> operator with wildcards to find records that match a
+                                pattern.</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Wildcards:</strong></p>
+                                <ul>
+                                    <li><strong>%</strong> - Represents zero or more characters</li>
+                                    <li><strong>_</strong> - Represents exactly one character</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Find names starting with 'A'
+SELECT * FROM Users WHERE Name LIKE 'A%';
+
+-- Find emails containing 'gmail'
+SELECT * FROM Users WHERE Email LIKE '%gmail%';
+
+-- Find names where second letter is 'a'
+SELECT * FROM Users WHERE Name LIKE '_a%';
+
+-- Find 4-letter names
+SELECT * FROM Users WHERE Name LIKE '____';
+
+-- NOT LIKE
+SELECT * FROM Users WHERE Email NOT LIKE '%@gmail.com';</code></pre>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Coding Questions Section -->
+                <section class="topic-section" id="coding-questions">
+                    <h2 class="section-title">⭐ Standard Coding Questions</h2>
+
+                    <article class="question-block">
+                        <h3 class="question-title">1. Employees Earning More Than Their Managers</h3>
+                        <div class="answer-content">
+                            <p><strong>Problem:</strong> Write a solution to find the employees who earn more than their
+                                managers.</p>
+                            <p><strong>Table:</strong> Employee (id, name, salary, managerId)</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Logic:</strong> This requires a Self Join. Treat the Employee table as two
+                                    tables: one for employees (e) and one for managers (m).</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>SELECT e.name AS Employee
+FROM Employee e
+INNER JOIN Employee m
+    ON e.managerId = m.id       -- Link employee to manager
+WHERE e.salary > m.salary;      -- Check salary comparison</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">2. Duplicate Emails</h3>
+                        <div class="answer-content">
+                            <p><strong>Problem:</strong> Write a solution to report all the duplicate emails.</p>
+                            <p><strong>Table:</strong> Person (id, email)</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Logic:</strong> Group by email and use HAVING to find counts greater than 1.
+                                </p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>SELECT email
+FROM Person
+GROUP BY email
+HAVING COUNT(email) > 1;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">3. Department Highest Salary</h3>
+                        <div class="answer-content">
+                            <p><strong>Problem:</strong> Find employees who have the highest salary in each of the
+                                departments.</p>
+                            <p><strong>Tables:</strong> Employee (id, name, salary, departmentId), Department (id, name)
+                            </p>
+
+                            <div class="highlight-box">
+                                <p><strong>Logic (With Window Function):</strong> Use RANK() or DENSE_RANK(). Partition
+                                    by department and order by salary descending.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>-- Solution with Window Function
+SELECT Department, Employee, Salary
+FROM (
+    SELECT
+        d.name AS Department,
+        e.name AS Employee,
+        e.salary AS Salary,
+        RANK() OVER (PARTITION BY e.departmentId ORDER BY e.salary DESC) as rnk
+    FROM Employee e
+    JOIN Department d ON e.departmentId = d.id
+) AS RankedTable
+WHERE rnk = 1;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">Alternate without window function (Department Highest Salary)</h3>
+                        <div class="answer-content">
+                            <p><strong>Logic:</strong> Find the maximum salary for each department using GROUP BY, then
+                                join back to find who has that salary.</p>
+
+                            <div class="code-block">
+                                <pre><code>-- Solution WITHOUT Window Function
+SELECT
+    d.Name AS Department,
+    e.Name AS Employee,
+    e.Salary
+FROM Employee e
+JOIN Department d ON e.DepartmentId = d.Id
+WHERE (e.DepartmentId, e.Salary) IN (
+    SELECT DepartmentId, MAX(Salary)
+    FROM Employee
+    GROUP BY DepartmentId
+);</code></pre>
+                            </div>
+
+                            <div class="highlight-box">
+                                <p><strong>Explanation:</strong></p>
+                                <ul>
+                                    <li><strong>Inner Query:</strong> Creates a list like { (HR, 5000), (IT, 9000) }
+                                    </li>
+                                    <li><strong>Outer Query:</strong> Checks every employee against this list</li>
+                                    <li><strong>Downside:</strong> This works great for "Top 1", but if they ask for
+                                        "Top 3", this logic breaks (you can't just use MAX), whereas Window Functions
+                                        just need WHERE rank <= 3</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">4. Rising Temperature</h3>
+                        <div class="answer-content">
+                            <p><strong>Problem:</strong> Write a solution to find all dates' id with higher temperatures
+                                compared to its previous dates (yesterday).</p>
+                            <p><strong>Table:</strong> Weather (id, recordDate, temperature)</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Logic:</strong> Use a Self Join combined with DATEDIFF to compare
+                                    temperatures.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>SELECT w1.id
+FROM Weather w1
+INNER JOIN Weather w2
+    ON DATEDIFF(w1.recordDate, w2.recordDate) = 1
+WHERE w1.temperature > w2.temperature;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="question-block">
+                        <h3 class="question-title">5. Swap Salary (Update Query)</h3>
+                        <div class="answer-content">
+                            <p><strong>Problem:</strong> Write a single update statement to swap all 'f' and 'm' values
+                                (change m to f and f to m). Do not create a temporary table.</p>
+                            <p><strong>Table:</strong> Salary (id, name, sex, salary)</p>
+
+                            <div class="highlight-box">
+                                <p><strong>Logic:</strong> You cannot run two separate updates. Use a CASE statement
+                                    inside the UPDATE.</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><code>UPDATE Salary
+SET sex = CASE
+    WHEN sex = 'm' THEN 'f'
+    WHEN sex = 'f' THEN 'm'
+    ELSE sex
+END;</code></pre>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </section>
+
+        <!-- QUESTIONS SECTION -->
+        <div id="questions" class="section">
+            <div class="theory-card">
+                <h1>❓ 65+ SQL Interview Questions</h1>
+                <p>Below are 65+ carefully curated SQL interview questions with detailed answers and code examples.</p>
+
+                <div class="search-container">
+                    <input type="text" id="search" placeholder="🔍 Search questions..." onkeyup="filterQuestions()">
+                </div>
+
+                <div id="questions-list"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            // Update button text and icon
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+
+            if (newTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        // Initialize theme button on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+
+            if (currentTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        });
+    </script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
